@@ -1,0 +1,12 @@
+<resources>
+    <string name="app_name">DR.Strange Ai</string>
+    <string name="notification_channel_wake_name">Wake Word Listener</string>
+    <string name="notification_channel_wake_desc">Keeps DR.Strange Ai listening locally for your custom wake word even when locked.</string>
+    <string name="notification_channel_calls_name">Call Shield Alerts</string>
+    <string name="notification_channel_calls_desc">Alerts for blocked spam calls and incoming caller announcements.</string>
+    <string name="notification_action_stop">Stop</string>
+    <string name="notification_action_trigger">Listen Now</string>
+    <string name="cd_magic_orb">DR.Strange Ai voice command magic circle. Tap to listen.</string>
+    <string name="cd_sanctum_bg">Cosmic dark obsidian background</string>
+    <string name="cd_call_shield_banner">Arcane purple call shield banner</string>
+</resources>

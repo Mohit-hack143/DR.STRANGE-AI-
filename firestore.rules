@@ -1,0 +1,112 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+    function incoming() { return request.resource.data; }
+    function existing() { return resource.data; }
+    function isSignedIn() { return request.auth != null; }
+    function isOwner(userId) { return isSignedIn() && request.auth.uid == userId; }
+
+    function isValidManagedDevice(data, userId) {
+      return data.userId is string && data.userId == userId &&
+        data.deviceName is string && data.deviceName.size() >= 1 && data.deviceName.size() <= 80 &&
+        data.model is string && data.model.size() >= 1 && data.model.size() <= 100 &&
+        data.battery is int && data.battery >= -1 && data.battery <= 100 &&
+        data.torchOn is bool &&
+        data.volume is int && data.volume >= 0 && data.volume <= 100 &&
+        data.lostMode is bool &&
+        data.sirenActive is bool &&
+        data.onlineStatus in ['ONLINE', 'LOCKED', 'LOST'] &&
+        (!('adminName' in data) || (data.adminName is string && data.adminName.size() <= 80)) &&
+        (!('adminPhone' in data) || (data.adminPhone is string && data.adminPhone.size() <= 32)) &&
+        (!('lostMessage' in data) || (data.lostMessage is string && data.lostMessage.size() <= 400)) &&
+        (!('lat' in data) || (data.lat is number && data.lat >= -90 && data.lat <= 90)) &&
+        (!('lng' in data) || (data.lng is number && data.lng >= -180 && data.lng <= 180)) &&
+        data.lastSeenAt is timestamp && data.lastSeenAt <= request.time &&
+        data.createdAt is timestamp && data.createdAt <= request.time &&
+        data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    function isValidRemoteCommand(data, userId) {
+      return data.userId is string && data.userId == userId &&
+        data.targetDeviceId is string && isValidId(data.targetDeviceId) &&
+        data.action in [
+          'LOCATE', 'LOCK_DEVICE', 'LOST_MODE_ON', 'LOST_MODE_OFF',
+          'SIREN_ON', 'SIREN_OFF', 'TORCH_ON', 'TORCH_OFF',
+          'SPEAK', 'AI_COMMAND', 'ERASE_APP_DATA', 'FACTORY_RESET'
+        ] &&
+        data.status in ['PENDING', 'EXECUTED', 'FAILED'] &&
+        (!('message' in data) || (data.message is string && data.message.size() <= 400)) &&
+        (!('adminName' in data) || (data.adminName is string && data.adminName.size() <= 80)) &&
+        (!('adminPhone' in data) || (data.adminPhone is string && data.adminPhone.size() <= 32)) &&
+        (!('resultText' in data) || (data.resultText is string && data.resultText.size() <= 300)) &&
+        data.createdAt is timestamp && data.createdAt <= request.time &&
+        data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    match /users/{userId}/devices/{deviceId} {
+      allow get: if isOwner(userId) && isValidId(deviceId);
+      allow list: if isOwner(userId);
+
+      allow create: if isOwner(userId) && isValidId(deviceId) &&
+        incoming().keys().hasAll([
+          'userId', 'deviceName', 'model', 'battery', 'torchOn', 'volume',
+          'lostMode', 'sirenActive', 'onlineStatus', 'lastSeenAt', 'createdAt', 'updatedAt'
+        ]) &&
+        incoming().keys().hasOnly([
+          'userId', 'deviceName', 'model', 'battery', 'torchOn', 'volume',
+          'lostMode', 'sirenActive', 'adminName', 'adminPhone', 'lostMessage',
+          'lat', 'lng', 'onlineStatus', 'lastSeenAt', 'createdAt', 'updatedAt'
+        ]) &&
+        isValidManagedDevice(incoming(), userId);
+
+      allow update: if isOwner(userId) && isValidId(deviceId) &&
+        isValidManagedDevice(incoming(), userId) &&
+        incoming().userId == existing().userId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'deviceName', 'model', 'battery', 'torchOn', 'volume',
+          'lostMode', 'sirenActive', 'adminName', 'adminPhone', 'lostMessage',
+          'lat', 'lng', 'onlineStatus', 'lastSeenAt', 'updatedAt'
+        ]);
+
+      allow delete: if isOwner(userId) && isValidId(deviceId);
+    }
+
+    match /users/{userId}/commands/{commandId} {
+      allow get: if isOwner(userId) && isValidId(commandId);
+      allow list: if isOwner(userId);
+
+      allow create: if isOwner(userId) && isValidId(commandId) &&
+        incoming().keys().hasAll([
+          'userId', 'targetDeviceId', 'action', 'status', 'createdAt', 'updatedAt'
+        ]) &&
+        incoming().keys().hasOnly([
+          'userId', 'targetDeviceId', 'action', 'message', 'adminName',
+          'adminPhone', 'status', 'resultText', 'createdAt', 'updatedAt'
+        ]) &&
+        incoming().status == 'PENDING' &&
+        isValidRemoteCommand(incoming(), userId);
+
+      allow update: if isOwner(userId) && isValidId(commandId) &&
+        isValidRemoteCommand(incoming(), userId) &&
+        incoming().userId == existing().userId &&
+        incoming().targetDeviceId == existing().targetDeviceId &&
+        incoming().action == existing().action &&
+        incoming().createdAt == existing().createdAt &&
+        existing().status == 'PENDING' &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'status', 'resultText', 'updatedAt'
+        ]);
+
+      allow delete: if isOwner(userId) && isValidId(commandId);
+    }
+  }
+}

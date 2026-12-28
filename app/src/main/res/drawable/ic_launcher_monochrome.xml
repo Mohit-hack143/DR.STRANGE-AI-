@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Outer titanium ring -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M54,23 A31,31 0 1,1 53.99,23 Z"
+        android:strokeWidth="2.8"
+        android:strokeColor="#FFFFFF" />
+    <!-- Inner mystic ring -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M54,30.5 A23.5,23.5 0 1,1 53.99,30.5 Z"
+        android:strokeWidth="1.8"
+        android:strokeColor="#FFFFFF" />
+    <!-- Lens core ring -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M54,38.5 A15.5,15.5 0 1,1 53.99,38.5 Z"
+        android:strokeWidth="1.6"
+        android:strokeColor="#FFFFFF" />
+    <!-- Central four-point star spark -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M54,44.5 L55.9,52.1 L63.5,54 L55.9,55.9 L54,63.5 L52.1,55.9 L44.5,54 L52.1,52.1 Z" />
+</vector>

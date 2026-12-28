@@ -1,0 +1,6 @@
+{
+  "name": "DR.Strange Ai",
+  "description": "Offline privacy-first AI voice assistant with glowing purple magic circle animations, custom wake word detection, lock-screen listening, customizable voice shortcuts, immersive sound effects, and smart call screening with caller name readout and spam blocking.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

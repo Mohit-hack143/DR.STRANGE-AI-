@@ -1,0 +1,60 @@
+{
+  "entities": {
+    "ManagedDevice": {
+      "title": "ManagedDevice",
+      "description": "A user's Android device linked to their Google account for global Find My Device tracking and remote control.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID" },
+        "deviceName": { "type": "string", "description": "Display name of the phone" },
+        "model": { "type": "string", "description": "Device manufacturer and model" },
+        "battery": { "type": "integer", "description": "Battery percentage (-1 to 100)" },
+        "torchOn": { "type": "boolean", "description": "Whether flashlight is active" },
+        "volume": { "type": "integer", "description": "Media volume percentage (0 to 100)" },
+        "lostMode": { "type": "boolean", "description": "Whether Lost Mode Talk to Admin popup is active" },
+        "sirenActive": { "type": "boolean", "description": "Whether emergency siren alarm is ringing" },
+        "adminName": { "type": "string", "description": "Admin contact display name" },
+        "adminPhone": { "type": "string", "description": "Admin callback phone number" },
+        "lostMessage": { "type": "string", "description": "Recovery message shown on lost phone" },
+        "lat": { "type": "number", "description": "Optional last known latitude" },
+        "lng": { "type": "number", "description": "Optional last known longitude" },
+        "onlineStatus": { "type": "string", "enum": ["ONLINE", "LOCKED", "LOST"] },
+        "lastSeenAt": { "type": "string", "format": "date-time", "description": "Set with FieldValue.serverTimestamp()" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Set with FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Set with FieldValue.serverTimestamp()" }
+      },
+      "required": ["userId", "deviceName", "model", "battery", "torchOn", "volume", "lostMode", "sirenActive", "onlineStatus", "lastSeenAt", "createdAt", "updatedAt"]
+    },
+    "RemoteCommand": {
+      "title": "RemoteCommand",
+      "description": "Cloud-relayed remote control command executed by the target device under the same Gmail account.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID" },
+        "targetDeviceId": { "type": "string", "description": "Target device document ID" },
+        "action": {
+          "type": "string",
+          "enum": ["LOCATE", "LOCK_DEVICE", "LOST_MODE_ON", "LOST_MODE_OFF", "SIREN_ON", "SIREN_OFF", "TORCH_ON", "TORCH_OFF", "SPEAK", "AI_COMMAND", "ERASE_APP_DATA", "FACTORY_RESET"]
+        },
+        "message": { "type": "string", "description": "Optional message, TTS text, or command payload" },
+        "adminName": { "type": "string", "description": "Optional admin display name" },
+        "adminPhone": { "type": "string", "description": "Optional admin callback number" },
+        "status": { "type": "string", "enum": ["PENDING", "EXECUTED", "FAILED"] },
+        "resultText": { "type": "string", "description": "Result returned by target device" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Set with FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Set with FieldValue.serverTimestamp()" }
+      },
+      "required": ["userId", "targetDeviceId", "action", "status", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/devices/{deviceId}": {
+      "schema": { "$ref": "ManagedDevice" },
+      "description": "Per-user registered Android devices for Find My Device tracking and status."
+    },
+    "/users/{userId}/commands/{commandId}": {
+      "schema": { "$ref": "RemoteCommand" },
+      "description": "Per-user cloud remote control command queue."
+    }
+  }
+}
