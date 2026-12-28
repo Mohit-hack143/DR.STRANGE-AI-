@@ -17,7 +17,7 @@ jobs:
           java-version: '17'
           distribution: 'temurin'
 
-      - name: Create google-services.json and debug.keystore
+      - name: Setup Firebase Config and Keystore
         run: |
           cat << 'EOF' > app/google-services.json
           {
@@ -34,7 +34,23 @@ jobs:
                     "package_name": "com.aistudio.drstrangeai.vxrqkm"
                   }
                 },
-                "api_key": [{ "current_key": "AIzaSyDummyKeyForBuildTest123456" }]
+                "oauth_client": [
+                  {
+                    "client_id": "https://googleusercontent.com",
+                    "client_type": 3
+                  }
+                ],
+                "api_key": [{ "current_key": "AIzaSyDummyKeyForBuildTest123456" }],
+                "services": {
+                  "appinvite_service": {
+                    "other_platform_oauth_client": [
+                      {
+                        "client_id": "https://googleusercontent.com",
+                        "client_type": 3
+                      }
+                    ]
+                  }
+                }
               }
             ]
           }
@@ -55,4 +71,3 @@ jobs:
         with:
           name: DR-STRANGE-AI
           path: app/build/outputs/apk/debug/DR-STRANGE-AI.apk
-
