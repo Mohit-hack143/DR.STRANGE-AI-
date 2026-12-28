@@ -17,8 +17,29 @@ jobs:
           java-version: '17'
           distribution: 'temurin'
 
-      - name: Generate debug.keystore
-        run: keytool -genkey -v -keystore debug.keystore -storepass android -alias androiddebugkey -keypass android -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
+      - name: Create google-services.json and debug.keystore
+        run: |
+          cat << 'EOF' > app/google-services.json
+          {
+            "project_info": {
+              "project_number": "000000000000",
+              "project_id": "dr-strange-ai-dummy",
+              "storage_bucket": "https://appspot.com"
+            },
+            "client": [
+              {
+                "client_info": {
+                  "mobilesdk_app_id": "1:000000000000:android:0000000000000000",
+                  "android_client_info": {
+                    "package_name": "com.aistudio.drstrangeai.vxrqkm"
+                  }
+                },
+                "api_key": [{ "current_key": "AIzaSyDummyKeyForBuildTest123456" }]
+              }
+            ]
+          }
+          EOF
+          keytool -genkey -v -keystore debug.keystore -storepass android -alias androiddebugkey -keypass android -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
 
       - name: Grant execute permission for gradlew
         run: chmod +x gradlew
@@ -34,3 +55,4 @@ jobs:
         with:
           name: DR-STRANGE-AI
           path: app/build/outputs/apk/debug/DR-STRANGE-AI.apk
+
