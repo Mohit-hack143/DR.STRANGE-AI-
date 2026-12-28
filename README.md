@@ -1,14 +1,14 @@
-# 🤖 LAILA – AI Voice Device Control Assistant
+# 🧙 DR STRANGE AI – AI Voice Device Control Assistant
 
 <p align="center">
   <b>Your Voice. Your Commands. Your Personal AI.</b>
 </p>
 
-**LAILA** is a next-generation AI-powered voice assistant designed to make smartphone interaction smarter, faster, and easier. It allows users to interact with their devices using natural voice commands in **Hindi and English**.
+**DR STRANGE AI** is an intelligent, next-generation AI voice assistant designed to make smartphone interaction smarter, faster, and easier. It enables users to interact with their devices using natural voice commands in **Hindi and English**.
 
-With LAILA, users can access supported phone features, launch applications, navigate their devices, and perform everyday tasks through voice commands.
+With DR STRANGE AI, users can launch applications, navigate their devices, access supported phone settings, and perform everyday tasks through voice commands.
 
-🎙️ Simply say **"Hey LAILA"** (when wake-word support is implemented and enabled) and experience a smarter way to interact with your smartphone.
+🎙️ Simply say **"Hey DR STRANGE"** (when custom wake-word support is implemented and enabled) to experience a smarter way to control your smartphone.
 
 ---
 
@@ -16,7 +16,7 @@ With LAILA, users can access supported phone features, launch applications, navi
 
 - 🎤 AI-powered voice assistant.
 - 🌐 Hindi and English language support.
-- 📱 Smart application launching.
+- 📱 Smart application launching and navigation.
 - 📞 Voice commands for calling and messaging.
 - 👆 Touch gestures, scrolling, and swiping on supported Android devices.
 - ⚙️ Quick access to phone settings.
@@ -27,9 +27,9 @@ With LAILA, users can access supported phone features, launch applications, navi
 
 ## 🎯 Our Vision
 
-Our mission is to create a powerful personal AI assistant that understands human commands and makes everyday smartphone tasks effortless.
+Our mission is to create an advanced personal AI assistant that understands human commands and makes everyday smartphone tasks effortless.
 
-LAILA aims to bring voice-based interaction, smart automation, and intelligent device control together in one simple application.
+DR STRANGE AI aims to combine voice-based interaction, intelligent automation, and smart device control into one powerful assistant.
 
 ## 🛠️ Technology Stack
 
@@ -44,26 +44,26 @@ LAILA aims to bring voice-based interaction, smart automation, and intelligent d
 | GitHub | Source Code Management |
 | GitHub Actions | Automated APK Building |
 
-## 📥 Download LAILA
+## 📥 Download DR STRANGE AI
 
 ### Option 1 – Direct APK Download
 
 Download the latest Android application from GitHub Releases.
 
-1. Open the LAILA GitHub repository.
+1. Open the DR STRANGE AI GitHub repository.
 2. Navigate to the **Releases** section.
 3. Select the latest version.
 4. Find the APK file under **Assets**.
 5. Click the APK file to download it.
 6. Open the downloaded APK on your Android device.
 7. Allow installation from this source if prompted.
-8. Install and launch LAILA.
+8. Install and launch DR STRANGE AI.
 
-**Note:** Direct APK downloads will become available after an APK has been successfully built and uploaded to GitHub Releases.
+**Note:** Direct APK downloads will become available after an Android APK has been successfully built and uploaded to GitHub Releases.
 
 ### Option 2 – Download Source Code
 
-1. Open the LAILA GitHub repository.
+1. Open the GitHub repository.
 2. Click the green **Code** button.
 3. Select **Download ZIP**.
 4. Extract the downloaded ZIP file.
@@ -78,11 +78,11 @@ Download the latest Android application from GitHub Releases.
 - Android SDK.
 - JDK 17 or compatible bundled Android Studio JBR.
 - Android phone or emulator.
-- USB cable (for physical device testing).
+- USB cable for physical device testing.
 
 ### Step 1 – Install Android Studio
 
-Download Android Studio from:
+Download Android Studio:
 
 https://developer.android.com/studio
 
@@ -90,7 +90,7 @@ Install Android Studio and complete the initial SDK setup.
 
 ### Step 2 – Download the Project
 
-1. Open the LAILA GitHub repository.
+1. Open the DR STRANGE AI GitHub repository.
 2. Click **Code → Download ZIP**.
 3. Extract the downloaded ZIP.
 4. Locate the `android` folder.
@@ -100,7 +100,7 @@ Install Android Studio and complete the initial SDK setup.
 1. Launch Android Studio.
 2. Click **Open**.
 3. Select the extracted `android` folder.
-4. Wait for Gradle Sync to finish.
+4. Wait for Gradle Sync to complete.
 5. Resolve any missing SDK or Gradle requirements.
 
 ### Step 4 – Connect Your Android Device
@@ -111,13 +111,13 @@ Install Android Studio and complete the initial SDK setup.
 4. Connect your phone to your computer.
 5. Allow the USB debugging permission prompt.
 
-### Step 5 – Run LAILA
+### Step 5 – Run DR STRANGE AI
 
 1. Open the project in Android Studio.
 2. Select your connected Android device.
 3. Click the **Run ▶** button.
 4. Wait for installation.
-5. Open LAILA on your phone.
+5. Open DR STRANGE AI on your phone.
 6. Grant the required permissions.
 
 ### Step 6 – Enable Accessibility Service
@@ -126,20 +126,20 @@ For supported Android device-control features:
 
 1. Open Android Settings.
 2. Navigate to Accessibility.
-3. Find LAILA under downloaded or installed apps/services.
-4. Enable the LAILA Accessibility Service.
+3. Find DR STRANGE AI under installed services.
+4. Enable its Accessibility Service.
 5. Review and approve the permission.
 
 ## 📦 Build Your Own APK
 
-You can generate an Android APK using Android Studio.
+Generate an Android APK using Android Studio.
 
 1. Open the Android project.
 2. Select **Build** from the top menu.
 3. Choose **Build Bundle(s) / APK(s)**.
 4. Click **Build APK(s)**.
 5. Wait for the build process to complete.
-6. Click the generated APK notification or locate the file.
+6. Locate the generated APK.
 
 Default debug APK location:
 
@@ -149,7 +149,7 @@ For public distribution, generate a properly signed release APK.
 
 ## 🚀 GitHub Releases – Publish Your APK
 
-To make LAILA available for direct download:
+To make DR STRANGE AI available for direct download:
 
 1. Open your GitHub repository.
 2. Navigate to **Releases**.
@@ -157,10 +157,10 @@ To make LAILA available for direct download:
 4. Create a version tag, for example `v1.0.0`.
 5. Enter the release title:
 
-   `LAILA Android App v1.0.0`
+   `DR STRANGE AI Android App v1.0.0`
 
-6. Add release notes describing the new features.
-7. Upload your APK under **Attach binaries**.
+6. Add release notes describing new features.
+7. Upload the APK under **Attach binaries**.
 8. Click **Publish release**.
 
 Users can then download the APK directly from the Releases section.
@@ -170,20 +170,20 @@ Users can then download the APK directly from the Releases section.
 iOS development requires a Mac with Xcode.
 
 1. Install Xcode from the Mac App Store.
-2. Download the LAILA source code.
+2. Download the project source code.
 3. Create a new SwiftUI iOS project.
 4. Add the supplied Swift source files.
-5. Configure the required microphone and speech-recognition permissions.
+5. Configure microphone and speech-recognition permissions.
 6. Select an iPhone or simulator.
 7. Build and run the application.
 
-**Important:** iOS has restrictions on background listening and system-wide device control. LAILA will use supported Apple features, Siri Shortcuts, and other permitted integrations.
+**Important:** iOS has restrictions on background listening and system-wide device control. DR STRANGE AI will use supported Apple features, Siri Shortcuts, and permitted integrations.
 
 ## 🔮 Future Development
 
 Planned features include:
 
-- Custom "Hey LAILA" wake-word detection.
+- Custom "Hey DR STRANGE" wake-word detection.
 - Always-on listening where platform permissions allow.
 - Advanced AI conversations.
 - Improved Hindi and English voice recognition.
@@ -194,11 +194,11 @@ Planned features include:
 
 ## 🔒 Privacy & Permissions
 
-LAILA is designed with user consent and privacy in mind.
+DR STRANGE AI is designed with user consent and privacy in mind.
 
 - Microphone access is used for voice interaction.
 - Accessibility permission is required for supported Android device-control actions.
-- Permissions are controlled by the user.
+- Permissions remain under user control.
 - No hidden recording or unauthorized device access is intended.
 
 ## ⚠️ Important Notes
@@ -226,8 +226,10 @@ This project is currently under development. A formal open-source license should
 
 <p align="center">
 
-### 💙 LAILA – Your Voice. Your Commands. Your Personal AI.
+### 🧙 DR STRANGE AI
 
-**Built with ❤️ to make technology smarter, simpler, and more accessible.**
+**Your Voice. Your Commands. Your Personal AI.**
+
+Built with ❤️ to make technology smarter, simpler, and more accessible.
 
 </p>
